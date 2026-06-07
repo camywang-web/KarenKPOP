@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>韓國軟實力帝國的IP變現公式</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
+<style>
+  :root {
+    --accent: #e94560;
+    --accent2: #f5a623;
+    --dark: #0f0f1a;
+    --panel: rgba(15,15,26,0.92);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--dark);
+    font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  }
+
+  /* ── Reveal core ── */
+  .reveal { height: 100vh; }
+  .reveal .slides { height: 100%; }
+  .reveal .slides section {
+    padding: 0;
+    height: 100%;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+  }
+  .reveal .slides section img.slide-img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+  .reveal .progress { height: 4px; color: var(--accent); }
+  .reveal .controls { bottom: 14px; right: 60px; }
+  .reveal .controls button { color: var(--accent) !important; opacity: 0.8; }
+
+  /* ── TOP BAR ── */
+  #topbar {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: 44px;
+    background: linear-gradient(90deg, #0f0f1a 0%, #1a1a3a 100%);
+    border-bottom: 1px solid rgba(233,69,96,0.3);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 16px;
+    z-index: 500;
+  }
+  #topbar .title-text {
+    color: rgba(255,255,255,0.7);
+    font-size: 13px;
+    letter-spacing: 0.05em;
+  }
+  #topbar .right-tools {
+    display: flex; gap: 10px; align-items: center;
+  }
+  .tb-btn {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.75);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tb-btn:hover { background: rgba(233,69,96,0.25); border-color: var(--accent); color: #fff; }
+  #slide-counter-top {
+    color: rgba(255,255,255,0.45);
+    font-size: 12px;
+    min-width: 50px;
+    text-align: right;
+  }
+
+  /* ── CHAPTER SIDEBAR ── */
+  #chapter-sidebar {
+    position: fixed; right: 0; top: 50%;
+    transform: translateY(-50%);
+    z-index: 600;
+    background: var(--panel);
+    border-radius: 12px 0 0 12px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-right: none;
+    padding: 12px 8px;
+    display: flex; flex-direction: column; gap: 8px;
+    backdrop-filter: blur(12px);
+  }
+  .ch-item {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 3px; cursor: pointer;
+    padding: 6px 4px;
+    border-radius: 8px;
+    transition: all 0.25s;
+    position: relative;
+  }
+  .ch-item:hover { background: rgba(255,255,255,0.08); }
+  .ch-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    transition: all 0.3s;
+    border: 2px solid transparent;
+  }
+  .ch-item.active .ch-dot {
+    background: var(--accent);
+    border-color: rgba(233,69,96,0.4);
+    box-shadow: 0 0 8px rgba(233,69,96,0.6);
+    transform: scale(1.3);
+  }
+  .ch-label {
+    font-size: 9px;
+    color: rgba(255,255,255,0.35);
+    writing-mode: vertical-rl;
+    letter-spacing: 0.08em;
+    transition: color 0.3s;
+    max-height: 60px;
+    overflow: hidden;
+  }
+  .ch-item.active .ch-label,
+  .ch-item:hover .ch-label { color: rgba(255,255,255,0.8); }
+  .ch-item:hover::before {
+    content: attr(data-label);
+    position: absolute; right: 40px; top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.85);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+    pointer-events: none;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* ── DISCUSS BUTTON ── */
+  #discuss-btn {
+    position: fixed; bottom: 52px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 600;
+    background: linear-gradient(135deg, var(--accent), #c0392b);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    display: none;
+    box-shadow: 0 4px 20px rgba(233,69,96,0.5);
+    animation: btn-pulse 2.5s ease-in-out infinite;
+    letter-spacing: 0.05em;
+  }
+  #discuss-btn:hover { animation: none; transform: translateX(-50%) scale(1.05); box-shadow: 0 6px 28px rgba(233,69,96,0.7); }
+  @keyframes btn-pulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(233,69,96,0.5); }
+    50% { box-shadow: 0 4px 30px rgba(233,69,96,0.9), 0 0 0 6px rgba(233,69,96,0.15); }
+  }
+
+  /* ── DISCUSSION OVERLAY ── */
+  #discuss-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 2000;
+    align-items: center; justify-content: center;
+    backdrop-filter: blur(6px);
+  }
+  #discuss-overlay.show { display: flex; }
+  .discuss-card {
+    background: linear-gradient(145deg, #141428, #1e1e40);
+    border: 1px solid rgba(233,69,96,0.4);
+    border-radius: 20px;
+    padding: 36px 40px;
+    max-width: 580px; width: 92%;
+    color: #fff;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(233,69,96,0.1);
+    animation: card-in 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  @keyframes card-in {
+    from { opacity: 0; transform: scale(0.88) translateY(20px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .discuss-card .d-tag {
+    display: inline-block;
+    background: rgba(233,69,96,0.2);
+    color: var(--accent);
+    border: 1px solid rgba(233,69,96,0.4);
+    border-radius: 50px;
+    padding: 3px 14px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+  .discuss-card .d-question {
+    font-size: 1.2em;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.92);
+    margin-bottom: 28px;
+    white-space: pre-line;
+  }
+  .discuss-card .d-hint {
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+  .d-close-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--accent), #c0392b);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: opacity 0.2s;
+  }
+  .d-close-btn:hover { opacity: 0.85; }
+
+  /* ── CHAPTER ANNOUNCE BADGE ── */
+  #chapter-badge {
+    position: fixed; top: 60px; left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: linear-gradient(135deg, rgba(233,69,96,0.9), rgba(192,57,43,0.9));
+    color: #fff;
+    border-radius: 50px;
+    padding: 7px 22px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    pointer-events: none;
+    opacity: 0;
+    transition: all 0.4s ease;
+    z-index: 700;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px rgba(233,69,96,0.4);
+  }
+  #chapter-badge.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ── FULLSCREEN ── */
+  body:fullscreen #topbar,
+  body:-webkit-full-screen #topbar { display: none; }
+  body:fullscreen .reveal,
+  body:-webkit-full-screen .reveal { height: 100vh; margin-top: 0; }
+
+  .reveal { margin-top: 44px; height: calc(100vh - 44px); }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div id="topbar">
+  <span class="title-text">韓國軟實力帝國的IP變現公式</span>
+  <div class="right-tools">
+    <span id="slide-counter-top">1 / 16</span>
+    <button class="tb-btn" onclick="toggleFullscreen()">⛶ 全螢幕</button>
+  </div>
+</div>
+
+<!-- REVEAL SLIDES -->
+<div class="reveal">
+  <div class="slides">
+    <section data-transition="fade" data-transition-speed="slow">
+      <img class="slide-img" src="slides/slide_01.jpg" alt="韓國軟實力帝國的IP變現公式">
+    </section>
+    <section data-transition="slide" data-transition-speed="default">
+      <img class="slide-img" src="slides/slide_02.jpg" alt="BTS $5 Billion Pillar">
+    </section>
+    <section data-transition="slide" data-transition-speed="default">
+      <img class="slide-img" src="slides/slide_03.jpg" alt="品牌 vs 知識產權">
+    </section>
+    <section data-transition="slide" data-transition-speed="default">
+      <img class="slide-img" src="slides/slide_04.jpg" alt="1997 戰略覺醒">
+    </section>
+    <section data-transition="slide" data-transition-speed="default">
+      <img class="slide-img" src="slides/slide_05.jpg" alt="韓流第一波">
+    </section>
+    <section data-transition="convex" data-transition-speed="default">
+      <img class="slide-img" src="slides/slide_06.jpg" alt="活體IP製造廠">
+    </section>
+    <section data-transition="zoom" data-transition-speed="default">
+      <img class="slide-img" src="slides/slide_07.jpg" alt="將觀眾變成信徒">
+    </section>
+    <section data-transition="slide" data-transition-speed="default">
+      <img class="slide-img" src="slides/slide_08.jpg" alt="Netflix平台轉型">
+    </section>
+    <section data-transition="concave" data-transition-speed="default">
+      <img class="slide-img" src="slides/slide_09.jpg" alt="模組化視覺IP">
+    </section>
+    <section data-transition="slide" data-transition-speed="fast">
+      <img class="slide-img" src="slides/slide_10.jpg" alt="電競新型國際外交">
+    </section>
+    <section data-transition="fade" data-transition-speed="slow">
+      <img class="slide-img" src="slides/slide_11.jpg" alt="IP飛輪效應">
+    </section>
+    <section data-transition="slide" data-transition-speed="default">
+      <img class="slide-img" src="slides/slide_12.jpg" alt="拒絕土特產思維">
+    </section>
+    <section data-transition="fade" data-transition-speed="slow">
+      <img class="slide-img" src="slides/slide_13.jpg" alt="Project: Cyan Memory">
+    </section>
+    <section data-transition="slide" data-transition-speed="default">
+      <img class="slide-img" src="slides/slide_14.jpg" alt="從虛擬小鎮到首爾街頭">
+    </section>
+    <section data-transition="convex" data-transition-speed="default">
+      <img class="slide-img" src="slides/slide_15.jpg" alt="無國界的日常美學">
+    </section>
+    <section data-transition="zoom" data-transition-speed="slow">
+      <img class="slide-img" src="slides/slide_16.jpg" alt="影響力公式 行動框架">
+    </section>
+  </div>
+</div>
+
+<!-- CHAPTER SIDEBAR -->
+<div id="chapter-sidebar"></div>
+
+<!-- DISCUSSION BUTTON -->
+<button id="discuss-btn" onclick="openDiscussion()">💬 課堂討論</button>
+
+<!-- CHAPTER BADGE -->
+<div id="chapter-badge"></div>
+
+<!-- DISCUSSION OVERLAY -->
+<div id="discuss-overlay">
+  <div class="discuss-card">
+    <div class="d-tag">💬 課堂討論</div>
+    <div class="d-question" id="d-question-text"></div>
+    <div class="d-hint" id="d-hint-text"></div>
+    <button class="d-close-btn" onclick="closeDiscussion()">繼續課程</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
+<script>
+// ── Data ──────────────────────────────────────────────────
+const CHAPTERS = [
+  { label: '韓國的起點',  short: 'Ch.1', slides: [0,1,2,3] },
+  { label: '韓流崛起',    short: 'Ch.2', slides: [4,5,6]   },
+  { label: '全球化策略',  short: 'Ch.3', slides: [7,8,9]   },
+  { label: 'IP變現公式',  short: 'Ch.4', slides: [10,11]   },
+  { label: '台灣的機會',  short: 'Ch.5', slides: [12,13,14]},
+  { label: '行動框架',    short: 'Ch.6', slides: [15]      },
+];
+
+// Discussions keyed by 0-based slide index (shown AFTER arriving at slide)
+const DISCUSSIONS = {
+  3: {
+    q: '思考：韓國把「文化」當作「產業」來經營——從 1997 年的危機中找到軟實力的戰略。\n\n台灣有哪些文化元素，具有成為全球 IP 的潛力？你會從哪裡開始？',
+    hint: '可從食物、建築風格、次文化、語言等角度發想',
+  },
+  6: {
+    q: '韓國成功讓粉絲從「消費者」變成「信徒」，ARMY 不只買專輯，還自發推廣、守護品牌。\n\n是什麼機制讓這種歸屬感得以形成？台灣的品牌或創作者能複製這個模式嗎？',
+    hint: '思考：社群認同 × 參與感 × 世界觀的設計',
+  },
+  9: {
+    q: '電競（如 LoL、Faker 品牌）正在成為韓國新型態的文化外交工具。\n\n台灣在電競領域有哪些優勢？這條路對台灣的文化輸出有實際可行性嗎？',
+    hint: '可討論：台灣電競戰隊、遊戲產業現況、政府政策支持',
+  },
+  11: {
+    q: '韓國選擇「拒絕土特產思維」——不做地方伴手禮，而是輸出能觸發全球共鳴的世界觀。\n\n反思台灣目前的文化輸出，哪些仍停留在「地方特色」層次？如何轉型為全球視角的 IP？',
+    hint: '例：夜市文化、廟會美學、台灣漫畫、獨立音樂',
+  },
+  14: {
+    q: '「日常美學」作為台灣的文化 IP 核心——Cyan Memory 青色記憶的概念展示了一種可能。\n\n你認為哪一種變現路徑最適合台灣：跨界聯名、B2B 視覺授權、還是影視 IP 逆輸出？',
+    hint: '考量：台灣的市場規模、創作生態、與韓國的差異',
+  },
+  15: {
+    q: '🎯 課堂任務：小組發表（5 分鐘）\n\n請選擇一個台灣文化元素，運用今天學到的框架設計你的 IP 全球化藍圖：\n\n① 選定 IP 核心（故事 × 角色 × 世界觀）\n② 平台策略（如何觸及全球受眾）\n③ 變現模式（授權 / 聯名 / 影視 / 電商）',
+    hint: '評分重點：創意性 × 可行性 × 對今日課程概念的應用',
+  },
+};
+
+// ── Build chapter sidebar ───────────────────────────────
+const sidebar = document.getElementById('chapter-sidebar');
+CHAPTERS.forEach((ch, i) => {
+  const item = document.createElement('div');
+  item.className = 'ch-item';
+  item.setAttribute('data-label', ch.label);
+  item.setAttribute('data-ch', i);
+  item.innerHTML = `<div class="ch-dot"></div><span class="ch-label">${ch.short}</span>`;
+  item.onclick = () => Reveal.slide(ch.slides[0]);
+  sidebar.appendChild(item);
+});
+
+// ── Reveal init ─────────────────────────────────────────
+Reveal.initialize({
+  hash: true,
+  progress: true,
+  controls: true,
+  controlsTutorial: false,
+  slideNumber: false,
+  touch: true,
+  loop: false,
+  keyboard: true,
+  overview: true,
+  center: true,
+  transition: 'slide',
+  transitionSpeed: 'default',
+  backgroundTransition: 'fade',
+});
+
+// ── State tracking ───────────────────────────────────────
+let prevChapterIdx = -1;
+
+Reveal.on('slidechanged', ({ indexh }) => {
+  updateCounter(indexh);
+  updateSidebar(indexh);
+  updateDiscussBtn(indexh);
+  announceChapter(indexh);
+});
+
+function updateCounter(idx) {
+  document.getElementById('slide-counter-top').textContent = `${idx + 1} / 16`;
+}
+
+function updateSidebar(idx) {
+  document.querySelectorAll('.ch-item').forEach((el, ci) => {
+    el.classList.toggle('active', CHAPTERS[ci].slides.includes(idx));
+  });
+}
+
+function updateDiscussBtn(idx) {
+  const btn = document.getElementById('discuss-btn');
+  btn.style.display = DISCUSSIONS[idx] ? 'block' : 'none';
+}
+
+function announceChapter(idx) {
+  const chIdx = CHAPTERS.findIndex(c => c.slides.includes(idx));
+  if (chIdx !== -1 && chIdx !== prevChapterIdx) {
+    const badge = document.getElementById('chapter-badge');
+    badge.textContent = `${CHAPTERS[chIdx].short}  ${CHAPTERS[chIdx].label}`;
+    badge.classList.add('show');
+    prevChapterIdx = chIdx;
+    setTimeout(() => badge.classList.remove('show'), 2200);
+  }
+}
+
+// ── Discussion ───────────────────────────────────────────
+function openDiscussion() {
+  const idx = Reveal.getIndices().h;
+  const d = DISCUSSIONS[idx];
+  if (!d) return;
+  document.getElementById('d-question-text').textContent = d.q;
+  document.getElementById('d-hint-text').textContent = d.hint ? `💡 提示：${d.hint}` : '';
+  document.getElementById('discuss-overlay').classList.add('show');
+}
+
+function closeDiscussion() {
+  document.getElementById('discuss-overlay').classList.remove('show');
+}
+
+// Close overlay on background click
+document.getElementById('discuss-overlay').addEventListener('click', function(e) {
+  if (e.target === this) closeDiscussion();
+});
+
+// ── Fullscreen ───────────────────────────────────────────
+function toggleFullscreen() {
+  if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+    (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen).call(document.documentElement);
+  } else {
+    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  }
+}
+
+// Keyboard: D key opens discussion
+Reveal.addKeyBinding({ keyCode: 68, key: 'D', description: '開啟課堂討論' }, openDiscussion);
+// Keyboard: F key toggles fullscreen
+Reveal.addKeyBinding({ keyCode: 70, key: 'F', description: '全螢幕' }, toggleFullscreen);
+
+// ── Init ─────────────────────────────────────────────────
+updateCounter(0);
+updateSidebar(0);
+updateDiscussBtn(0);
+prevChapterIdx = 0;
+</script>
+</body>
+</html>
